@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <%= render "layouts/head" %>
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag "layouts/shared" %>
+    <%= stylesheet_link_tag "layouts/home" %>
+  </head>
+
+  <body>
+    <%= yield %>
+  </body>
+</html>

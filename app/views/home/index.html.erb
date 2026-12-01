@@ -1,0 +1,33 @@
+<%= stylesheet_link_tag "pages/home/index" %>
+
+<%= link_to "https://hackclub.com", class: "orpheus-flag", target: "_blank", rel: "noopener noreferrer", aria: { label: "Hack Club" } do %>
+    <%= image_tag "https://assets.hackclub.com/flag-orpheus-top.svg", alt: "Hack Club flag" %>
+<% end %>
+
+<section class="view_height-100">
+    <div class="home-title">
+        Back On Track
+    </div>
+
+    <svg class="track" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <defs>
+            <!-- start 2/3 down the left, curve up to (3/5 across, 2/5 from top), then inflect and run off the right edge -->
+            <path id="curve" d="M 0 66.667 C 20 66.667 40 40 60 40 C 80 40 100 30 120 15" vector-effect="non-scaling-stroke" />
+        </defs>
+
+        <use href="#curve" stroke="#7a4e2d" stroke-width="48" stroke-dasharray="12 20" vector-effect="non-scaling-stroke" />
+        <use href="#curve" y="-1.8" stroke="var(--rail-silver)" stroke-width="4" vector-effect="non-scaling-stroke" />
+        <use href="#curve" y="1.8" stroke="var(--rail-silver)" stroke-width="4" vector-effect="non-scaling-stroke" />
+    </svg>
+
+    <div class="home-about">
+        <p>
+            Make Ruby On Rails projects
+        </p>
+        <p>
+            Get Prizes
+        </p>
+    </div>
+</section>
+
+<section class="view_height-100"></section>

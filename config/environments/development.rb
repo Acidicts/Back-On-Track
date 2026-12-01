@@ -26,7 +26,7 @@ Rails.application.configure do
   end
 
   # Change to :null_store to avoid any caching.
-  config.cache_store = :memory_store
+  config.cache_store = :redis_cache_store, { url: ENV.fetch("REDIS_URL", "redis://localhost:6379/1") }
 
   # Print deprecation notices to the Rails logger.
   config.active_support.deprecation = :log
@@ -48,6 +48,8 @@ Rails.application.configure do
 
   # Raises error for missing translations.
   # config.i18n.raise_on_missing_translations = true
+
+  config.hosts << ENV["ALLOWED_HOSTS"]
 
   # Annotate rendered view with file names.
   config.action_view.annotate_rendered_view_with_filenames = true

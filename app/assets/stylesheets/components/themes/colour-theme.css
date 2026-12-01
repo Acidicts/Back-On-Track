@@ -1,0 +1,102 @@
+/* Back On Track theme
+    Cheer claude */
+
+:root {
+  /* brand */
+  --ruby: #A80F1F;
+  --garnet: #3B0710;
+  --rail-silver: #C7CBD1;
+  --white: #FFFFFF;
+
+  /* surfaces */
+  --surface-page: #A80F1F;
+  --surface-card: #8A0C19;
+  --surface-raised: #BB1C2E;
+  --surface-sunken: #6E0914;
+  --surface-footer: #3B0710;
+  --footer-text: #FFFFFF; /* use for text and links in the footer */
+  --overlay: rgb(20 2 5 / 0.65);
+
+  /* text */
+  --text: #FFFFFF;
+  --text-muted: #F6D5D9;
+
+  /* borders */
+  --border: rgb(255 255 255 / 0.25);
+  --border-strong: #E8B4BA;
+
+  /* primary button */
+  --button-bg: #FFFFFF;
+  --button-text: #A80F1F;
+  --button-hover: #FBE9EB;
+  --button-active: #F6D5D9;
+
+  /* secondary button */
+  --button-2-bg: transparent;
+  --button-2-text: #FFFFFF;
+  --button-2-border: #FFFFFF;
+  --button-2-hover: #8A0C19;
+
+  /* disabled */
+  --disabled-bg: #8A0C19;
+  --disabled-text: #D9A0A7;
+
+  /* links and focus */
+  --link: #FFFFFF;
+  --link-hover: #F6D5D9;
+  --focus-ring: #FFFFFF;
+
+  /* selection and shadow */
+  --selection-bg: #FFFFFF;
+  --selection-text: #3B0710;
+  --shadow: 0 4px 14px rgb(20 2 5 / 0.3);
+
+  /* track */
+  --track-rail: #C7CBD1;
+  --track-sleeper: #3B0710;
+
+  /* status: each pair is self-contained, so it works in both themes */
+  --success-bg: #E5F4EA;
+  --success-text: #17592F;
+  --warning-bg: #FFF2CC;
+  --warning-text: #6B4500;
+  --error-bg: #FDE7E7;
+  --error-text: #8C1010;
+  --info-bg: #E6EFFA;
+  --info-text: #17467F;
+}
+
+.light {
+  --surface-page: #F4F5F7;
+  --surface-card: #FFFFFF;
+  --surface-raised: #FBE9EB;
+  --surface-sunken: #E6E8EC;
+
+  --text: #3B0710;
+  --text-muted: #6B4A51;
+
+  --border: #C7CBD1;
+  --border-strong: #737984;
+
+  --button-bg: #A80F1F;
+  --button-text: #FFFFFF;
+  --button-hover: #8A0C19;
+  --button-active: #6E0914;
+
+  --button-2-text: #A80F1F;
+  --button-2-border: #A80F1F;
+  --button-2-hover: #FBE9EB;
+
+  --disabled-bg: #E6E8EC;
+  --disabled-text: #7A7F88;
+
+  --link: #A80F1F;
+  --link-hover: #6E0914;
+  --focus-ring: #1D5FD0;
+
+  --selection-bg: #A80F1F;
+  --selection-text: #FFFFFF;
+  --shadow: 0 4px 14px rgb(59 7 16 / 0.12);
+
+  --track-rail: #5E636B;
+}
