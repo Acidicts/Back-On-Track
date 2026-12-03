@@ -28,7 +28,7 @@ module BackOnTrack
     # Common ones are `templates`, `generators`, or `middleware`, for example.
     config.autoload_lib(ignore: %w[assets tasks])
 
-    config.hosts << ENV["ALLOWED_HOSTS"]
+    config.hosts.concat(ENV.fetch("ALLOWED_HOSTS", "").split(",").map(&:strip).reject(&:empty?))
 
     # Configuration for the application, engines, and railties goes here.
     #
@@ -55,8 +55,10 @@ module BackOnTrack
           MissionControl::Jobs.http_basic_auth_password = creds.dig(:mission_control, :http_basic_auth_password)
         rescue ActiveSupport::MessageEncryptor::InvalidMessage, ArgumentError, KeyError
           Rails.logger.warn("Mission Control Jobs credentials unavailable; skipping HTTP basic auth config")
-          MissionControl::Jobs.http_basic_auth_user = nil
-          MissionControl::Jobs.http_basic_auth_password = nil
+          # Use empty strings so the gem's own initializer (which runs after this one)
+          # doesn't re-read unreadable credentials via `||=`.
+          MissionControl::Jobs.http_basic_auth_user = ""
+          MissionControl::Jobs.http_basic_auth_password = ""
         end
       end
     end
