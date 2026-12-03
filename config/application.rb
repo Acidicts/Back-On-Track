@@ -40,5 +40,25 @@ module BackOnTrack
 
     # Don't generate system test files.
     config.generators.system_tests = nil
+
+    initializer "app.mission_control_jobs_auth", before: "mission_control-jobs.http_basic_auth" do |app|
+      user = ENV["MISSION_CONTROL_HTTP_BASIC_AUTH_USER"].presence
+      password = ENV["MISSION_CONTROL_HTTP_BASIC_AUTH_PASSWORD"].presence
+
+      if user || password
+        MissionControl::Jobs.http_basic_auth_user = user
+        MissionControl::Jobs.http_basic_auth_password = password
+      else
+        begin
+          creds = app.credentials
+          MissionControl::Jobs.http_basic_auth_user = creds.dig(:mission_control, :http_basic_auth_user)
+          MissionControl::Jobs.http_basic_auth_password = creds.dig(:mission_control, :http_basic_auth_password)
+        rescue ActiveSupport::MessageEncryptor::InvalidMessage, ArgumentError, KeyError
+          Rails.logger.warn("Mission Control Jobs credentials unavailable; skipping HTTP basic auth config")
+          MissionControl::Jobs.http_basic_auth_user = nil
+          MissionControl::Jobs.http_basic_auth_password = nil
+        end
+      end
+    end
   end
 end
