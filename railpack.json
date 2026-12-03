@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.railpack.com",
-  "buildAptPackages": ["libvips42"],
+  "buildAptPackages": ["libvips42", "libyaml-dev"],
   "deploy": {
-    "aptPackages": ["libvips42"]
+    "aptPackages": ["libjemalloc2", "libyaml-0-2", "libvips42", "libpq5"]
   }
 }
