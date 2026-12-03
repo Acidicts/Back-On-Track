@@ -30,4 +30,100 @@
     </div>
 </section>
 
-<section class="view_height-100"></section>
+<section class="view_height-100 stops-progress">
+  <svg class="wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,50 C240,100 480,0 720,50 C960,100 1200,0 1440,50 L1440,100 L0,100 Z"/>
+  </svg>
+  <ol class="route">
+    <li class="stop current">
+      <div class="sign"><small>Stop 1</small><h2>Open The Guide</h2><p>Open the guide and start learning</p></div>
+    </li>
+    <li class="stop">
+      <div class="sign"><small>Stop 2</small><h2>Set up Rails</h2><p>Follow the guide to make a basic rails app</p></div>
+    </li>
+    <li class="stop">
+      <div class="sign"><small>Stop 3</small><h2>Build your webapp</h2><p>Expand on your project and make it yours</p></div>
+    </li>
+    <li class="stop">
+      <div class="sign"><small>Stop 4</small><h2>Ship it</h2><p>Submit it for me to review and award <strong>Tickets</strong></p></div>
+    </li>
+    <li class="stop">
+      <div class="sign"><small>Stop 5</small><h2>Redeem your prize</h2><p>Exchange those miles for cool prizes</p></div>
+    </li>
+  </ol>
+</section>
+
+<section class="faq-section">
+  <svg class="wave-2 wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,50 C240,100 480,0 720,50 C960,100 1200,0 1440,50 L1440,100 L0,100 Z"/>
+  </svg>
+  <div class="faq-questions">
+    <details class="faq-question">
+      <summary class="faq-question-text">Who can join?</summary>
+      <div class="faq-answer">
+        <p class="faq-answer-text">Any teen 13 - 18 (inclusive), join hackclub <button class="hackclub-join-btn" onclick="window.location.href='https://hackclub.com';">HERE</button></p>
+      </div>
+    </details>
+    <details class="faq-question">
+      <summary class="faq-question-text">What is Hack Club?</summary>
+      <div class="faq-answer">
+        <p class="faq-answer-text">Hack Club is the world's largest nonprofit movement of teenagers making cool projects.</p>
+      </div>
+    </details>
+    <details class="faq-question">
+      <summary class="faq-question-text">Is this Free?</summary>
+      <div class="faq-answer">
+        <p class="faq-answer-text">Yes! HackClub programs are all free to participate in!</p>
+      </div>
+    </details>
+    <details class="faq-question">
+      <summary class="faq-question-text">What if I have never coded in ruby and/or with ruby on rails?</summary>
+      <div class="faq-answer">
+        <p class="faq-answer-text">Now is the time to learn, as this ysws will be tailored to helping begginers learn and make ruby on rails apps from scratch!</p>
+      </div>
+    </details>
+    <details class="faq-question">
+      <summary class="faq-question-text">What is Ruby On Rails?</summary>
+      <div class="faq-answer">
+        <p class="faq-answer-text">Ruby on Rails is a full stack web app frame work, full-stack means: it has both Frontend and Backend managed by it. Ruby on Rails has been used by many companies such as github and spotify; and is used by many hackclub programs such as flavortown and stardance!</p>
+      </div>
+    </details>
+  </div>
+  <script>
+    document.querySelectorAll(".faq-question").forEach((details) => {
+      const summary = details.querySelector("summary");
+      const answer = details.querySelector(".faq-answer");
+      if (!summary || !answer) return;
+
+      summary.addEventListener("click", (event) => {
+        event.preventDefault();
+
+        if (details.classList.contains("closing")) {
+          details.classList.remove("closing");
+          return;
+        }
+
+        if (details.open) {
+          details.classList.add("closing");
+          answer.addEventListener("transitionend", () => {
+            details.open = false;
+            details.classList.remove("closing");
+          }, { once: true });
+          return;
+        }
+
+        details.open = true;
+        answer.style.gridTemplateRows = "0fr";
+        answer.style.opacity = "0";
+        requestAnimationFrame(() => {
+          answer.style.gridTemplateRows = "";
+          answer.style.opacity = "";
+        });
+      });
+    });
+  </script>
+</section>
+
+<footer>
+  Made by Teens for Teens 💖
+</footer>
